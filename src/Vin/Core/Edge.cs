@@ -1,4 +1,4 @@
-namespace VIN.Core {
+namespace Vin.Core {
   /// <summary>
   /// A directed, weighted edge: <see cref="Source"/> (input variable) influences <see cref="Target"/> (modeled variable)
   /// with an impact of <see cref="Weight"/>.

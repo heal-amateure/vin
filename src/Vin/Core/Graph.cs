@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace VIN.Core {
+namespace Vin.Core {
   /// <summary>
   /// Directed, weighted graph used to represent variable interaction networks (VINs).
   /// Nodes are identified by their label; edges by their (source, target) pair.

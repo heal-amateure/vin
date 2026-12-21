@@ -1,4 +1,4 @@
-namespace VIN.Core {
+namespace Vin.Core {
 
   /// <summary>
   /// Comparison of two VINs, e.g. a reference VIN (training period) and a VIN of a later period, to detect and

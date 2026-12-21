@@ -4,10 +4,10 @@ using GPSR.Data;
 using GPSR.Utils;
 using System.Diagnostics;
 using System.Globalization;
-using VIN.Core;
-using VinEvaluation = VIN.Core.Evaluation;
+using Vin.Core;
+using VinEvaluation = Vin.Core.Evaluation;
 
-namespace VIN.Demo {
+namespace Vin.Demo {
   /// <summary>
   /// Concept drift detection with variable interaction networks (VINs) on the Resinet data set (hourly PV, consumption
   /// and battery data of four households, 2018):

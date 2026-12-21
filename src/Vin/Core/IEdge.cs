@@ -1,4 +1,4 @@
-namespace VIN.Core {
+namespace Vin.Core {
   public interface IEdge {
     string Label { get; set; }
     double Weight { get; set; }

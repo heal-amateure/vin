@@ -1,7 +1,7 @@
 using GPSR.Core;
 using GPSR.Data;
 
-namespace VIN.Core {
+namespace Vin.Core {
 
   /// <summary>A trained GPSR model (its best program) together with the modeling task it was trained for.</summary>
   public record TargetModel(GPSR.Core.Task Task, Algorithm Model) {

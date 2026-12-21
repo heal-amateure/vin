@@ -1,4 +1,4 @@
-namespace VIN.Core {
+namespace Vin.Core {
   /// <summary>
   /// A variable of a variable interaction network. <see cref="Score"/> is free for annotations,
   /// e.g. the accuracy (R²) of the model that estimates this variable.

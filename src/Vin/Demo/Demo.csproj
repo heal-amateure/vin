@@ -5,8 +5,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyName>VIN.Demo</AssemblyName>
-    <RootNamespace>VIN.Demo</RootNamespace>
+    <AssemblyName>Vin.Demo</AssemblyName>
+    <RootNamespace>Vin.Demo</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

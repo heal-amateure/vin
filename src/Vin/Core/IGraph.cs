@@ -1,4 +1,4 @@
-namespace VIN.Core {
+namespace Vin.Core {
   public interface IGraph {
 
     HashSet<INode> Nodes { get; set; }

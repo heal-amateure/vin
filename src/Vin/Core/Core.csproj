@@ -4,8 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyName>VIN.Core</AssemblyName>
-    <RootNamespace>VIN.Core</RootNamespace>
+    <AssemblyName>Vin.Core</AssemblyName>
+    <RootNamespace>Vin.Core</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

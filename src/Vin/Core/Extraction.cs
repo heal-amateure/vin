@@ -1,7 +1,7 @@
 using GPSR.Core;
 using GPSR.Data;
 
-namespace VIN.Core {
+namespace Vin.Core {
 
   public enum ImpactMethod {
     /// <summary>Permutation feature importance: increase of the NMSE when one input is shuffled.</summary>
