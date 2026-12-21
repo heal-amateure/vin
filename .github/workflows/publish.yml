@@ -1,0 +1,57 @@
+name: Publish NuGet package
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write # required for NuGet trusted publishing (OIDC)
+
+# Run publishes one at a time, in push order, so versions never race each other.
+concurrency:
+  group: publish-nuget
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: nuget
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Nerdbank.GitVersioning needs the full history to compute the version
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Pack Core
+        run: dotnet pack src/Vin/Core/Core.csproj --configuration Release --output artifacts
+
+      - name: Check prerelease rule
+        run: |
+          shopt -s nullglob
+          for pkg in artifacts/*.nupkg; do
+            version=$(basename "$pkg" .nupkg | sed -E 's/^.*\.([0-9]+\.[0-9]+\.[0-9]+.*)$/\1/')
+            echo "Package version: $version"
+            if [[ "$version" == 0.* && "$version" != *-* ]]; then
+              echo "::error::Version $version has major version 0 but no prerelease suffix. Add one (e.g. \"0.1-alpha\") in version.json."
+              exit 1
+            fi
+          done
+
+      - name: NuGet login (trusted publishing)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to NuGet
+        run: >
+          dotnet nuget push "artifacts/*.nupkg"
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
